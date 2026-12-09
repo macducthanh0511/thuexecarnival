@@ -2,17 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.thuexekiacarnival.vn/</loc>
-    <lastmod>2026-07-22</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.thuexekiacarnival.vn/bang-gia.html</loc>
-    <lastmod>2026-07-22</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.thuexekiacarnival.vn/dich-vu.html</loc>
-    <lastmod>2026-07-22</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://www.thuexekiacarnival.vn/thue-xe-tu-lai.html</loc>
-    <lastmod>2026-07-22</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -217,7 +217,7 @@
   </url>
   <url>
     <loc>https://www.thuexekiacarnival.vn/blog/kinh-nghiem-thue-xe-ve-que-tet.html</loc>
-    <lastmod>2026-09-19</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -357,7 +357,7 @@
   </url>
   <url>
     <loc>https://www.thuexekiacarnival.vn/blog/thue-xe-tu-lai-tet-2027.html</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -427,7 +427,7 @@
   </url>
   <url>
     <loc>https://www.thuexekiacarnival.vn/blog/chi-phi-thue-xe-carnival-tu-lai.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -499,5 +499,30 @@
     <loc>https://www.thuexekiacarnival.vn/thue-xe-carnival-tu-lai-binh-tan.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.thuexekiacarnival.vn/thue-xe-tet-2027.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.thuexekiacarnival.vn/blog/thue-xe-di-da-lat-dip-tet.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.thuexekiacarnival.vn/blog/thue-xe-ve-que-tet-mien-trung.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.thuexekiacarnival.vn/blog/thue-xe-di-chuc-tet-tham-ho-hang.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.thuexekiacarnival.vn/blog/di-choi-tet-gan-sai-gon.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.6</priority>
   </url>
 </urlset>

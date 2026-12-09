@@ -1,6 +1,7 @@
 """Sinh bài blog theo khuôn site + cập nhật blog index, sitemap, lịch đăng bài và internal link.
 
 Cách dùng:  python -X utf8 tools/blog_tool.py tools/data/<file>.py
+Bài cũ viết lại: giữ slug + date gốc, thêm modified="YYYY-MM-DD" (cập nhật dateModified, post-meta, lastmod sitemap).
 File data khai báo POSTS (list dict) và tùy chọn INBOUND = [(file_html, slug_moi), ...]
 để gắn link từ trang/bài cũ sang bài mới. Thư mục tools/ không được deploy (.vercelignore).
 """
@@ -26,6 +27,7 @@ ANCHORS = {
     "/thue-xe-carnival-di-can-tho.html": ["Thuê xe 7 chỗ đi Cần Thơ", "Thuê xe đi Cần Thơ có tài xế", "Xe Carnival đi Cần Thơ"],
     "/thue-xe-7-cho-di-mien-tay.html": ["Thuê xe 7 chỗ đi miền Tây", "Bảng giá thuê xe đi miền Tây", "Thuê xe đi các tỉnh miền Tây"],
     "/bang-gia.html": ["Bảng giá thuê xe 7 chỗ", "Giá thuê xe Carnival", "Bảng giá thuê xe mới nhất"],
+    "/thue-xe-tet-2027.html": ["Thuê xe Tết 2027", "Giá thuê xe Tết 2027", "Thuê xe 7 chỗ dịp Tết"],
     "/bang-gia-thue-xe-carnival-di-tinh.html": ["Bảng giá thuê xe Carnival đi tỉnh", "Giá thuê xe Carnival đi tỉnh 2026", "Giá thuê xe 7 chỗ đi tỉnh"],
 }
 LABELS = {"/doi-xe.html": "Đội xe", "/dich-vu.html": "Tất cả dịch vụ", "/lien-he.html": "Liên hệ đặt xe"}
@@ -134,7 +136,7 @@ def render(p):
     img = f"{BASE}/images/xe/{p['image']}.jpg"
     ld = [
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
-         "datePublished": p["date"], "dateModified": p["date"],
+         "datePublished": p["date"], "dateModified": p.get("modified", p["date"]),
          "author": {"@type": "Organization", "name": "Thuê Xe Kia Carnival VIP"},
          "publisher": {"@type": "Organization", "name": "Thuê Xe Kia Carnival VIP",
                        "logo": {"@type": "ImageObject", "url": f"{BASE}/images/favicon.svg"}},
@@ -175,7 +177,7 @@ def render(p):
 <section class="section">
   <div class="container">
     <article class="prose" style="max-width:820px; margin-inline:auto;">
-      <div class="post-meta">{p['category']} · {dmy(p['date'])} · {p['read']} phút đọc</div>
+      <div class="post-meta">{p['category']} · {('Cập nhật ' + dmy(p['modified'])) if p.get('modified') else dmy(p['date'])} · {p['read']} phút đọc</div>
       <h1 class="h2" style="margin-top:14px; text-transform:none;">{p['title']}</h1>
       <div class="thumb" style="margin-top:26px; margin-bottom:8px;">
         {picture(p, "(max-width:640px) 100vw, 760px", "eager")}
@@ -226,6 +228,8 @@ def update_sitemap(posts):
         loc = f"{BASE}/blog/{p['slug']}.html"
         if loc not in sm:
             sm = sm.replace("</urlset>", f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{p['date']}</lastmod>\n    <priority>0.6</priority>\n  </url>\n</urlset>")
+        elif p.get("modified"):  # bài cũ viết lại: cập nhật lastmod
+            sm = re.sub(r"(<loc>" + re.escape(loc) + r"</loc>\s*<lastmod>)[^<]*", r"\g<1>" + p["modified"], sm)
     save(path, sm)
 
 

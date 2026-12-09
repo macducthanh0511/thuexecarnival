@@ -37,7 +37,7 @@ body="""
 <tr><td>Đặt cọc</td><td>15.000.000đ hoặc thế chấp xe máy/sổ đỏ</td></tr>
 <tr><td>Giấy tờ</td><td>CCCD + GPLX hạng B trở lên, bản gốc</td></tr>
 </tbody></table></div>
-<p>Giá dịp cao điểm Tết được báo riêng theo số ngày thuê và ngày nhận xe — hãy yêu cầu báo giá bằng tin nhắn hoặc hợp đồng ngay khi đặt để không có bất ngờ. Điều kiện chi tiết xem tại trang <a href="/thue-xe-tu-lai.html">thuê xe tự lái 7 chỗ TP.HCM</a> và bài <a href="/blog/dieu-kien-giay-to-thue-xe-tu-lai.html">giấy tờ cần có khi thuê xe tự lái</a>.</p>
+<p>Dịp Tết Nguyên Đán, gói tự lái là <strong>3.000.000đ/ngày, combo 10 ngày</strong> (30.000.000đ); đặt cọc sớm hoặc thuê nhiều ngày hơn sẽ được giá tốt hơn — xem <a href="/thue-xe-tet-2027.html">thuê xe Tết 2027</a>. Chốt giá, ngày nhận – trả xe bằng tin nhắn hoặc hợp đồng ngay khi đặt cọc. Điều kiện chi tiết xem tại trang <a href="/thue-xe-tu-lai.html">thuê xe tự lái 7 chỗ TP.HCM</a> và bài <a href="/blog/dieu-kien-giay-to-thue-xe-tu-lai.html">giấy tờ cần có khi thuê xe tự lái</a>.</p>
 
 <h2>Tính định mức km cho chuyến về quê</h2>
 <p>Định mức 300km/ngày cộng dồn theo số ngày thuê. Ví dụ thuê 7 ngày (28 Tết đến mùng 5) có định mức 2.100km — đủ cho khứ hồi các tỉnh miền Tây, Tây Nguyên hay Nam Trung Bộ cộng đi chơi tại quê. Với chuyến ra miền Trung xa hơn, hãy báo lộ trình khi ký hợp đồng để được tính phụ phí vượt km minh bạch.</p>

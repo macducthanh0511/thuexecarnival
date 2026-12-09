@@ -30,9 +30,9 @@ body="""
 <tr><td>Mỹ Tho, Bến Tre</td><td>150–200km</td><td>1 ngày</td><td>1.800.000đ</td></tr>
 <tr><td>Vĩnh Long, Sa Đéc</td><td>270–300km</td><td>1–2 ngày</td><td>1.800.000đ – 3.600.000đ</td></tr>
 <tr><td>Cần Thơ (chợ nổi Cái Răng)</td><td>khoảng 340km + đi lại tại chỗ</td><td>2 ngày</td><td>3.600.000đ</td></tr>
-<tr><td>Về quê Tết (Sóc Trăng, Bạc Liêu, Cà Mau…)</td><td>tùy tỉnh</td><td>5–7 ngày</td><td>9.000.000đ – 12.600.000đ</td></tr>
+<tr><td>Về quê Tết (Sóc Trăng, Bạc Liêu, Cà Mau…)</td><td>tùy tỉnh</td><td>Combo Tết 10 ngày</td><td>3.000.000đ/ngày (30.000.000đ)</td></tr>
 </tbody></table></div>
-<p>Thuê 7 ngày có định mức 2.100km — dư sức cho khứ hồi Cà Mau cộng đi lại thăm họ hàng. Giá dịp Tết được báo riêng, hãy chốt bằng tin nhắn hoặc hợp đồng khi đặt. Nhiên liệu và phí cao tốc khách tự chi trả, xem cách tính tại <a href="/blog/chi-phi-thue-xe-carnival-tu-lai.html">chi phí thuê xe Carnival tự lái</a>.</p>
+<p>Giá ngày thường ở trên áp dụng ngoài dịp Tết. Dịp Tết Nguyên Đán, gói tự lái là <strong>3.000.000đ/ngày, combo 10 ngày</strong> (30.000.000đ); đặt cọc sớm hoặc thuê nhiều ngày hơn sẽ được giá tốt hơn — xem <a href="/thue-xe-tet-2027.html">thuê xe Tết 2027</a>. Chốt giá, ngày nhận – trả xe và định mức km bằng tin nhắn hoặc hợp đồng khi đặt cọc. Nhiên liệu và phí cao tốc khách tự chi trả, xem cách tính tại <a href="/blog/chi-phi-thue-xe-carnival-tu-lai.html">chi phí thuê xe Carnival tự lái</a>.</p>
 
 <h2>Lộ trình cao tốc về miền Tây</h2>
 <p>TP.HCM → cao tốc TP.HCM – Trung Lương → cao tốc Trung Lương – Mỹ Thuận → cầu Mỹ Thuận 2 → cao tốc Mỹ Thuận – Cần Thơ. Đi Bến Tre rẽ ra ở nút giao Trung Lương qua cầu Rạch Miễu; đi Sa Đéc ra Quốc lộ 80 sau cầu Mỹ Thuận.</p>
@@ -60,7 +60,7 @@ body="""
 """,
 faqs=[
     ("Thuê xe tự lái đi Cần Thơ nên thuê mấy ngày?", "Nên thuê 2 ngày: khứ hồi TP.HCM – Cần Thơ khoảng 340km cộng đi lại tại chỗ, nằm gọn trong định mức 600km của 2 ngày; tiền thuê Kia Carnival tự lái là 3.600.000đ."),
-    ("Thuê xe tự lái về quê miền Tây ăn Tết 7 ngày được bao nhiêu km?", "Định mức 300km/ngày cộng dồn, 7 ngày được 2.100km, đủ cho khứ hồi các tỉnh xa như Cà Mau và đi lại thăm họ hàng. Giá dịp Tết được báo riêng khi đặt."),
+    ("Thuê xe tự lái về quê miền Tây ăn Tết giá bao nhiêu?", "Dịp Tết Nguyên Đán, gói tự lái là 3.000.000đ/ngày, combo 10 ngày (30.000.000đ); đặt cọc sớm hoặc thuê nhiều ngày hơn sẽ được giá tốt hơn. Định mức km ghi trong hợp đồng, đủ cho khứ hồi các tỉnh miền Tây và đi lại thăm họ hàng."),
     ("Nên về miền Tây giờ nào dịp Tết để tránh kẹt?", "Nên xuất phát trước 5h sáng hoặc sau 20h vào các ngày 26–28 Tết, và quay lại TP.HCM sáng sớm thay vì chiều mùng 4–6 Tết."),
 ],
 )
