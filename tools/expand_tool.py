@@ -54,13 +54,23 @@ def expand(p, date):
     t = t[:i] + quick + t[i:]
 
     faq_h = "<h2>Câu hỏi thường gặp</h2>"
-    i = t.index(faq_h)
-    t = t[:i] + "<!-- expand:start -->\n" + p["body"].strip() + "\n<!-- expand:end -->\n" + t[i:]
-
+    body = "<!-- expand:start -->\n" + p["body"].strip() + "\n<!-- expand:end -->\n"
     extra = "".join(f"<h3>{q}</h3>\n<p>{a}</p>\n" for q, a in p["faqs"])
-    i = t.index("<!-- internal-links:start -->", t.index(faq_h))
+    has_faq = faq_h in t
+    if has_faq:
+        i = t.index(faq_h)
+        t = t[:i] + body + t[i:]
+        body = ""
+    else:
+        # Bài cũ chưa có mục FAQ: tạo mới (tiêu đề nằm trong khối expand-faq để chạy lại không nhân đôi)
+        extra = faq_h + "\n" + extra
+    i = t.index("<!-- internal-links:start -->")
     i = t.rfind("\n", 0, i) + 1
-    t = t[:i] + "<!-- expand-faq:start -->\n" + extra + "<!-- expand-faq:end -->\n" + t[i:]
+    t = t[:i] + body + "<!-- expand-faq:start -->\n" + extra + "<!-- expand-faq:end -->\n" + t[i:]
+
+    if '"FAQPage"' not in t:
+        ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": []}
+        t = t.replace("</head>", f'<script type="application/ld+json">\n{json.dumps(ld)}\n</script>\n</head>', 1)
 
     def fix_ld(m):
         d = json.loads(m.group(1))
