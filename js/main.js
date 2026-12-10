@@ -207,7 +207,8 @@ function initMotion() {
 (function () {
   var HOT = '0906868764', HOT_TXT = '090.6868.764';
   var path = location.pathname;
-  var guess = /tet/.test(path) ? 'Tự lái Tết (combo 10 ngày)' : /tu-lai/.test(path) ? 'Thuê xe tự lái' :
+  var guess = /viet-kieu/.test(path) ? 'Đưa đón sân bay' : /chuc-tet|da-lat-dip-tet|noel/.test(path) ? 'Có tài xế theo ngày / đi tỉnh' :
+    /tet/.test(path) ? 'Tự lái Tết (combo 10 ngày)' : /tu-lai/.test(path) ? 'Thuê xe tự lái' :
     /san-bay/.test(path) ? 'Đưa đón sân bay' : /theo-gio/.test(path) ? 'Có tài xế theo giờ' :
     /dai-han/.test(path) ? 'Thuê dài hạn' : 'Có tài xế theo ngày / đi tỉnh';
   var services = ['Tự lái Tết (combo 10 ngày)', 'Thuê xe tự lái', 'Có tài xế theo ngày / đi tỉnh',

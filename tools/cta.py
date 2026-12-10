@@ -12,7 +12,14 @@ ZALO = '<a href="https://zalo.me/0906868764" class="btn btn--ghost" target="_bla
 TU_LAI_WORDS = ("tu-lai", "tet", "ve-que", "chuc-tet", "noel", "duong-lich")
 
 
+# Slug có chữ "tet"/"noel" nhưng nội dung là dịch vụ có tài xế
+TAI_XE_SLUGS = {"thue-xe-di-chuc-tet-tham-ho-hang", "thue-xe-don-viet-kieu-ve-tet",
+                "thue-xe-di-da-lat-dip-tet", "thue-xe-di-choi-noel-sai-gon"}
+
+
 def kind_of(slug):
+    if slug in TAI_XE_SLUGS:
+        return "tai-xe"
     return "tu-lai" if any(w in slug for w in TU_LAI_WORDS) else "tai-xe"
 
 
