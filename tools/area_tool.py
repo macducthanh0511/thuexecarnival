@@ -1,7 +1,7 @@
 """Sinh trang dịch vụ theo khu vực (quận) từ file dữ liệu.
 
 Cách dùng:  python -X utf8 tools/area_tool.py tools/data/<file>.py
-File dữ liệu định nghĩa PAGES (list dict). Khung trang (head, header, footer) lấy từ
+File dữ liệu định nghĩa PAGES (list dict). Tùy chọn mỗi trang: "cards" (thay 4 thẻ giá), "offer" (Offer JSON-LD). Khung trang (head, header, footer) lấy từ
 thue-xe-carnival-tan-binh.html nên luôn đồng bộ với giao diện hiện tại.
 """
 import importlib.util
@@ -58,7 +58,7 @@ def render(p):
                       "telephone": "+84906868764", "address": ADDRESS},
          "areaServed": {"@type": "Place", "name": f"{p['area']}, TP. Hồ Chí Minh"},
          "image": f"{BASE}/images/xe/{img}.jpg",
-         "offers": {"@type": "Offer", "price": "1800000" if self_drive else "2500000", "priceCurrency": "VND",
+         "offers": p.get("offer") or {"@type": "Offer", "price": "1800000" if self_drive else "2500000", "priceCurrency": "VND",
                     "description": "Thuê xe Kia Carnival tự lái theo ngày, 300km/ngày" if self_drive
                     else "Thuê xe Kia Carnival có tài xế theo ngày, 10 giờ/100km"}},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
@@ -87,7 +87,7 @@ def render(p):
 <link rel="stylesheet" href="/css/style.css">
 {ld_html}
 """
-    cards = SELF_DRIVE_CARDS if self_drive else DRIVER_CARDS
+    cards = p.get("cards") or (SELF_DRIVE_CARDS if self_drive else DRIVER_CARDS)
     if not self_drive and p.get("tu_lai_url"):
         cards = [(p["tu_lai_url"] if c[0] == "/thue-xe-tu-lai.html" else c[0],) + c[1:] for c in cards]
     cards_html = "\n".join(
