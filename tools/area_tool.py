@@ -8,6 +8,8 @@ import importlib.util
 import json
 import sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cta  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://www.thuexekiacarnival.vn"
@@ -112,7 +114,7 @@ def render(p):
       <p class="lede" style="margin-top:18px;">{p['lede']}</p>
       <div class="hero-actions">
         <a href="tel:0906868764" class="btn btn--ember">Gọi Ngay: 090.6868.764</a>
-        <a href="https://zalo.me/0906868764" class="btn btn--ghost" target="_blank" rel="noopener">Nhắn Zalo</a>
+        <a href="#dat-xe" class="btn btn--ghost" data-booking="banner_dau_trang">Đặt Lịch Online</a>
       </div>
     </div>
     <div class="photo-frame photo-frame--tall">
@@ -221,6 +223,6 @@ if __name__ == "__main__":
     for p in data.PAGES:
         assert len(p["seo_title"]) <= 60, (p["slug"], len(p["seo_title"]))
         assert len(p["desc"]) <= 155, (p["slug"], len(p["desc"]))
-        save(ROOT / f"{p['slug']}.html", render(p))
+        save(ROOT / f"{p['slug']}.html", cta.apply_band(render(p)))
         print("wrote", p["slug"])
     update_sitemap(data.PAGES, data.DATE)

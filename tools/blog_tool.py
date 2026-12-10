@@ -7,6 +7,8 @@ File data khai báo POSTS (list dict) và tùy chọn INBOUND = [(file_html, slu
 """
 import importlib.util, json, re, sys, zlib
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cta  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://www.thuexekiacarnival.vn"
@@ -277,7 +279,7 @@ if __name__ == "__main__":
     spec.loader.exec_module(data)
     for p in data.POSTS:
         assert len(p["seo_title"]) <= 60 and len(p["desc"]) <= 155, (p["slug"], len(p["seo_title"]), len(p["desc"]))
-        save(ROOT / "blog" / f"{p['slug']}.html", render(p))
+        save(ROOT / "blog" / f"{p['slug']}.html", cta.apply_band(cta.apply_blog(render(p), p["slug"])))
         print("wrote", p["slug"])
     update_index(data.POSTS)
     update_sitemap(data.POSTS)

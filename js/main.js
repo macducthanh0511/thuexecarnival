@@ -202,3 +202,149 @@ function initMotion() {
     hero.addEventListener('mouseleave', function () { tilt.style.transform = ''; });
   }
 }
+
+/* ===== Popup đặt lịch xe -> /api/lead -> Telegram ===== */
+(function () {
+  var HOT = '0906868764', HOT_TXT = '090.6868.764';
+  var path = location.pathname;
+  var guess = /tet/.test(path) ? 'Tự lái Tết (combo 10 ngày)' : /tu-lai/.test(path) ? 'Thuê xe tự lái' :
+    /san-bay/.test(path) ? 'Đưa đón sân bay' : /theo-gio/.test(path) ? 'Có tài xế theo giờ' :
+    /dai-han/.test(path) ? 'Thuê dài hạn' : 'Có tài xế theo ngày / đi tỉnh';
+  var services = ['Tự lái Tết (combo 10 ngày)', 'Thuê xe tự lái', 'Có tài xế theo ngày / đi tỉnh',
+    'Có tài xế theo giờ', 'Đưa đón sân bay', 'Thuê dài hạn'];
+  var modal, form, opened = false, openedAt = 0;
+
+  function track(name, extra) {
+    if (typeof gtag === 'function') {
+      var p = { page_path: path, transport_type: 'beacon' };
+      for (var k in extra || {}) p[k] = extra[k];
+      gtag('event', name, p);
+    }
+  }
+
+  function build() {
+    if (modal) return;
+    var today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+    modal = document.createElement('div');
+    modal.className = 'bk-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'bk-title');
+    modal.hidden = true;
+    modal.innerHTML =
+      '<div class="bk-backdrop" data-bk-close></div>' +
+      '<div class="bk-box">' +
+      '<button type="button" class="bk-x" data-bk-close aria-label="Đóng">×</button>' +
+      '<p class="bk-eyebrow">Giữ xe miễn phí · Gọi lại báo giá ngay</p>' +
+      '<h2 id="bk-title" class="bk-title">Đặt Lịch Xe Kia Carnival</h2>' +
+      '<p class="bk-sub">Để lại thông tin, nhân viên gọi lại báo giá chính xác theo ngày và hành trình của bạn.</p>' +
+      '<form class="bk-form" novalidate>' +
+      '<label>Họ tên<input name="name" autocomplete="name" required maxlength="80" placeholder="Nguyễn Văn A"></label>' +
+      '<label>Số điện thoại / Zalo<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="09xx xxx xxx"></label>' +
+      '<label>Dịch vụ<select name="service">' + services.map(function (s) {
+        return '<option' + (s === guess ? ' selected' : '') + '>' + s + '</option>';
+      }).join('') + '</select></label>' +
+      '<div class="bk-row"><label>Ngày nhận xe<input name="date" type="date" min="' + today.toISOString().slice(0, 10) + '"></label>' +
+      '<label>Số ngày<input name="days" type="number" min="1" max="60" inputmode="numeric" placeholder="VD: 10"></label></div>' +
+      '<label>Nơi nhận xe / lộ trình<input name="pickup" maxlength="160" placeholder="VD: Quận 7 → về quê Cần Thơ"></label>' +
+      '<label>Ghi chú<textarea name="note" rows="2" maxlength="600" placeholder="Số người, giờ đi, yêu cầu thêm..."></textarea></label>' +
+      '<input name="website" tabindex="-1" autocomplete="off" class="bk-hp" aria-hidden="true">' +
+      '<p class="bk-msg" role="status" aria-live="polite"></p>' +
+      '<button type="submit" class="btn btn--ember bk-submit">Gửi Yêu Cầu Đặt Xe</button>' +
+      '<p class="bk-alt">Hoặc gọi ngay <a href="tel:' + HOT + '">' + HOT_TXT + '</a> · <a href="https://zalo.me/' + HOT + '" target="_blank" rel="noopener">Nhắn Zalo</a></p>' +
+      '</form></div>';
+    document.body.appendChild(modal);
+    form = modal.querySelector('form');
+    modal.addEventListener('click', function (e) { if (e.target.hasAttribute('data-bk-close')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+    form.addEventListener('submit', submit);
+  }
+
+  function open(source) {
+    build();
+    if (!modal.hidden) return;
+    modal.hidden = false;
+    document.documentElement.classList.add('bk-lock');
+    openedAt = Date.now();
+    opened = true;
+    try { localStorage.setItem('bk_seen', String(Date.now())); } catch (e) {}
+    setTimeout(function () { var f = form.querySelector('input[name=name]'); if (f) f.focus(); }, 60);
+    track('booking_open', { source: source || 'button' });
+  }
+  function close() {
+    modal.hidden = true;
+    document.documentElement.classList.remove('bk-lock');
+  }
+
+  function submit(e) {
+    e.preventDefault();
+    var msg = form.querySelector('.bk-msg'), btn = form.querySelector('.bk-submit');
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (el) { if (el.name) data[el.name] = el.value.trim(); });
+    var digits = data.phone.replace(/\D/g, '');
+    if (!data.name || digits.length < 9 || digits.length > 12) {
+      msg.className = 'bk-msg is-err';
+      msg.textContent = 'Vui lòng nhập họ tên và số điện thoại đúng.';
+      return;
+    }
+    data.page = path;
+    data.elapsed = Date.now() - openedAt;
+    btn.disabled = true; btn.textContent = 'Đang gửi...';
+    fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+      .then(function (j) {
+        if (!j.ok) throw new Error('fail');
+        form.innerHTML = '<div class="bk-done"><p class="bk-title">Đã nhận yêu cầu!</p>' +
+          '<p>Cảm ơn ' + data.name.replace(/[<>&]/g, '') + '. Nhân viên sẽ gọi lại số ' + data.phone.replace(/[<>&]/g, '') +
+          ' trong ít phút. Cần gấp? Gọi <a href="tel:' + HOT + '">' + HOT_TXT + '</a>.</p></div>';
+        track('generate_lead', { service: data.service });
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = 'Gửi Yêu Cầu Đặt Xe';
+        msg.className = 'bk-msg is-err';
+        msg.innerHTML = 'Chưa gửi được. Vui lòng gọi <a href="tel:' + HOT + '">' + HOT_TXT + '</a> hoặc nhắn Zalo, chúng tôi giữ xe ngay.';
+      });
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-booking], a[href="#dat-xe"]');
+    if (!t) return;
+    e.preventDefault();
+    open(t.getAttribute('data-booking') || 'link');
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // Nút nổi: máy tính góc phải; điện thoại thêm vào cụm nút gọi/Zalo
+    var fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'bk-fab';
+    fab.setAttribute('data-booking', 'nut_noi');
+    fab.innerHTML = '<span aria-hidden="true">📅</span> Đặt lịch xe';
+    document.body.appendChild(fab);
+    var mc = document.querySelector('.mobile-cta');
+    if (mc) {
+      var mb = document.createElement('button');
+      mb.type = 'button';
+      mb.className = 'mobile-cta__btn mobile-cta__btn--book';
+      mb.setAttribute('data-booking', 'nut_noi_mobile');
+      mb.setAttribute('aria-label', 'Đặt lịch xe');
+      mb.textContent = '📅';
+      mc.insertBefore(mb, mc.firstChild);
+    }
+    if (/lien-he|chinh-sach|dieu-khoan/.test(path)) return;
+    // Tự mở 1 lần / 3 ngày khi khách đã đọc quá nửa trang và ở lại trên 25 giây
+    var seen = 0;
+    try { seen = Number(localStorage.getItem('bk_seen')) || 0; } catch (e) {}
+    if (Date.now() - seen < 3 * 864e5) return;
+    var start = Date.now();
+    function check() {
+      if (opened) return window.removeEventListener('scroll', check);
+      var max = document.documentElement.scrollHeight - innerHeight;
+      if (max > 0 && scrollY / max > 0.5 && Date.now() - start > 25000) {
+        window.removeEventListener('scroll', check);
+        open('tu_dong');
+      }
+    }
+    window.addEventListener('scroll', check, { passive: true });
+  });
+})();

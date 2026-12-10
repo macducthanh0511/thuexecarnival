@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cta  # noqa: E402
 from area_tool import ROOT, BASE, TEMPLATE, LANDSCAPE, save, esc, update_sitemap  # noqa: E402
 
 
@@ -125,6 +126,6 @@ if __name__ == "__main__":
     for p in data.PAGES:
         assert len(p["seo_title"]) <= 60, (p["slug"], len(p["seo_title"]))
         assert len(p["desc"]) <= 155, (p["slug"], len(p["desc"]))
-        save(ROOT / f"{p['slug']}.html", render(p))
+        save(ROOT / f"{p['slug']}.html", cta.apply_band(render(p)))
         print("wrote", p["slug"])
     update_sitemap(data.PAGES, data.DATE)
