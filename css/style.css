@@ -656,3 +656,8 @@ html[lang="ko"] body{ word-break:keep-all; }
 .lang-switch a:hover{ color:var(--gold-bright); }
 .lang-switch a.is-current{ color:var(--paper); border-color:var(--line-dark); }
 @media (max-width:640px){ .lang-switch a{ padding:4px 5px; font-size:11.5px; } }
+/* WhatsApp / Telegram (trang Hàn, Trung) */
+@media (max-width:980px){
+  .mobile-cta__btn--wa{ background:#25D366; font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; }
+  .mobile-cta__btn--tg{ background:#229ED9; font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; }
+}

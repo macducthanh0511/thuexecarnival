@@ -269,7 +269,7 @@ function initMotion() {
         '<input name="website" tabindex="-1" autocomplete="off" class="bk-hp" aria-hidden="true">' +
         '<p class="bk-msg" role="status" aria-live="polite"></p>' +
         '<button type="submit" class="btn btn--ember bk-submit">' + T.submit + '</button>' +
-        '<p class="bk-alt">' + T.alt + ' <a href="tel:' + HOT + '">' + HOT_TXT + '</a> · <a href="https://zalo.me/' + HOT + '" target="_blank" rel="noopener">' + T.zalo + '</a></p>' +
+        '<p class="bk-alt">' + T.alt + ' <a href="tel:' + HOT + '">' + HOT_TXT + '</a> · <a href="https://wa.me/84906868764" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/+84906868764" target="_blank" rel="noopener">Telegram</a></p>' +
         '</form></div>';
     } else
     modal.innerHTML =
