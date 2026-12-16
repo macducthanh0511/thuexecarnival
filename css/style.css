@@ -646,3 +646,13 @@ button{ font-family:inherit; cursor:pointer; }
 .quick-answer{ margin:22px 0 26px; padding:18px 22px; background:var(--panel); border-left:4px solid var(--gold); }
 .prose .quick-answer__t{ font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.04em; margin:0; }
 .prose .quick-answer ul{ margin-top:8px; margin-bottom:0; }
+
+/* ===== Đa ngôn ngữ (Hàn / Trung): font hệ thống, nút chuyển ngôn ngữ ===== */
+html[lang="ko"] body, html[lang="ko"] h1, html[lang="ko"] h2, html[lang="ko"] h3, html[lang="ko"] h4, html[lang="ko"] .btn{ font-family:'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',system-ui,sans-serif; letter-spacing:0; }
+html[lang="zh-Hans"] body, html[lang="zh-Hans"] h1, html[lang="zh-Hans"] h2, html[lang="zh-Hans"] h3, html[lang="zh-Hans"] h4, html[lang="zh-Hans"] .btn{ font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC',system-ui,sans-serif; letter-spacing:0; }
+html[lang="ko"] body{ word-break:keep-all; }
+.lang-switch{ display:flex; gap:2px; align-items:center; font-size:12.5px; }
+.lang-switch a{ padding:5px 8px; color:#9AA3AF; border:1px solid transparent; }
+.lang-switch a:hover{ color:var(--gold-bright); }
+.lang-switch a.is-current{ color:var(--paper); border-color:var(--line-dark); }
+@media (max-width:640px){ .lang-switch a{ padding:4px 5px; font-size:11.5px; } }

@@ -213,6 +213,22 @@ function initMotion() {
     /dai-han/.test(path) ? 'Thuê dài hạn' : 'Có tài xế theo ngày / đi tỉnh';
   var services = ['Tự lái Tết (combo 10 ngày)', 'Thuê xe tự lái', 'Có tài xế theo ngày / đi tỉnh',
     'Có tài xế theo giờ', 'Đưa đón sân bay', 'Thuê dài hạn'];
+  var LANG = (document.documentElement.lang || 'vi').slice(0, 2);
+  var I18N = {
+    ko: { eyebrow: '무료 예약 확인 · 곧바로 연락드립니다', title: '기아 카니발 예약', sub: '연락처를 남겨주시면 일정에 맞는 정확한 견적을 바로 안내해 드립니다.',
+      name: '성함', namePh: '홍길동', phone: '연락처 (전화 / 카카오톡 / WhatsApp)', phonePh: '+82 10 1234 5678', service: '서비스', date: '탑승 날짜', days: '이용 일수', daysPh: '예: 3',
+      pickup: '탑승 장소 / 여정', pickupPh: '예: 호치민 공항 → 1군 호텔', note: '메모', notePh: '인원, 시간, 요청사항 (항공편명 등)', submit: '예약 요청 보내기', sending: '전송 중...',
+      alt: '또는 지금 전화', zalo: 'Zalo 메시지', err: '성함과 올바른 연락처를 입력해 주세요.', fail: '전송에 실패했습니다. 전화 또는 Zalo로 연락 주시면 바로 차량을 확보해 드립니다.',
+      done: '요청이 접수되었습니다!', thanks: '감사합니다. 곧 연락드리겠습니다. 급하시면 전화: ', close: '닫기',
+      services: ['공항 픽업/샌딩 (탄손낫)', '기사 포함 시간제 (5시간)', '기사 포함 일일 대절 / 지방 이동', '장기 렌트'] },
+    zh: { eyebrow: '免费预留车辆 · 马上回电报价', title: '预订起亚嘉华 (Carnival)', sub: '留下联系方式，客服将根据您的日期和行程尽快回电报价。',
+      name: '姓名', namePh: '张伟', phone: '联系方式 (电话 / 微信 / WhatsApp)', phonePh: '+86 138 0000 0000', service: '服务类型', date: '用车日期', days: '用车天数', daysPh: '例如: 3',
+      pickup: '上车地点 / 行程', pickupPh: '例如: 新山一机场 → 第1郡酒店', note: '备注', notePh: '人数、时间、其他要求 (航班号等)', submit: '提交预订请求', sending: '发送中...',
+      alt: '或立即致电', zalo: 'Zalo 留言', err: '请填写姓名和正确的联系方式。', fail: '发送失败，请直接致电或 Zalo 联系我们，我们将立即为您保留车辆。',
+      done: '已收到您的请求！', thanks: '谢谢，我们会尽快联系您。如需加急请致电: ', close: '关闭',
+      services: ['机场接送 (新山一)', '包车 按小时 (5小时)', '包车 按天 / 跨省行程', '长期包车'] }
+  };
+  var T = I18N[LANG] || null;
   var modal, form, opened = false, openedAt = 0;
 
   function track(name, extra) {
@@ -232,6 +248,30 @@ function initMotion() {
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-labelledby', 'bk-title');
     modal.hidden = true;
+    if (T) {
+      modal.innerHTML =
+        '<div class="bk-backdrop" data-bk-close></div>' +
+        '<div class="bk-box">' +
+        '<button type="button" class="bk-x" data-bk-close aria-label="' + T.close + '">×</button>' +
+        '<p class="bk-eyebrow">' + T.eyebrow + '</p>' +
+        '<h2 id="bk-title" class="bk-title">' + T.title + '</h2>' +
+        '<p class="bk-sub">' + T.sub + '</p>' +
+        '<form class="bk-form" novalidate>' +
+        '<label>' + T.name + '<input name="name" autocomplete="name" required maxlength="80" placeholder="' + T.namePh + '"></label>' +
+        '<label>' + T.phone + '<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="' + T.phonePh + '"></label>' +
+        '<label>' + T.service + '<select name="service">' + T.services.map(function (s) {
+          return '<option>[' + LANG.toUpperCase() + '] ' + s + '</option>';
+        }).join('') + '</select></label>' +
+        '<div class="bk-row"><label>' + T.date + '<input name="date" type="date" min="' + today.toISOString().slice(0, 10) + '"></label>' +
+        '<label>' + T.days + '<input name="days" type="number" min="1" max="60" inputmode="numeric" placeholder="' + T.daysPh + '"></label></div>' +
+        '<label>' + T.pickup + '<input name="pickup" maxlength="160" placeholder="' + T.pickupPh + '"></label>' +
+        '<label>' + T.note + '<textarea name="note" rows="2" maxlength="600" placeholder="' + T.notePh + '"></textarea></label>' +
+        '<input name="website" tabindex="-1" autocomplete="off" class="bk-hp" aria-hidden="true">' +
+        '<p class="bk-msg" role="status" aria-live="polite"></p>' +
+        '<button type="submit" class="btn btn--ember bk-submit">' + T.submit + '</button>' +
+        '<p class="bk-alt">' + T.alt + ' <a href="tel:' + HOT + '">' + HOT_TXT + '</a> · <a href="https://zalo.me/' + HOT + '" target="_blank" rel="noopener">' + T.zalo + '</a></p>' +
+        '</form></div>';
+    } else
     modal.innerHTML =
       '<div class="bk-backdrop" data-bk-close></div>' +
       '<div class="bk-box">' +
@@ -283,26 +323,30 @@ function initMotion() {
     var data = {};
     Array.prototype.forEach.call(form.elements, function (el) { if (el.name) data[el.name] = el.value.trim(); });
     var digits = data.phone.replace(/\D/g, '');
-    if (!data.name || digits.length < 9 || digits.length > 12) {
+    if (!data.name || digits.length < 8 || digits.length > 15) {
       msg.className = 'bk-msg is-err';
-      msg.textContent = 'Vui lòng nhập họ tên và số điện thoại đúng.';
+      msg.textContent = T ? T.err : 'Vui lòng nhập họ tên và số điện thoại đúng.';
       return;
     }
     data.page = path;
+    data.lang = LANG;
     data.elapsed = Date.now() - openedAt;
-    btn.disabled = true; btn.textContent = 'Đang gửi...';
+    btn.disabled = true; btn.textContent = T ? T.sending : 'Đang gửi...';
     fetch('/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
       .then(function (j) {
         if (!j.ok) throw new Error('fail');
-        form.innerHTML = '<div class="bk-done"><p class="bk-title">Đã nhận yêu cầu!</p>' +
+        form.innerHTML = T
+          ? '<div class="bk-done"><p class="bk-title">' + T.done + '</p><p>' + T.thanks + '<a href="tel:' + HOT + '">' + HOT_TXT + '</a></p></div>'
+          : '<div class="bk-done"><p class="bk-title">Đã nhận yêu cầu!</p>' +
           '<p>Cảm ơn ' + data.name.replace(/[<>&]/g, '') + '. Nhân viên sẽ gọi lại số ' + data.phone.replace(/[<>&]/g, '') +
           ' trong ít phút. Cần gấp? Gọi <a href="tel:' + HOT + '">' + HOT_TXT + '</a>.</p></div>';
         track('generate_lead', { service: data.service });
       })
       .catch(function () {
-        btn.disabled = false; btn.textContent = 'Gửi Yêu Cầu Đặt Xe';
+        btn.disabled = false; btn.textContent = T ? T.submit : 'Gửi Yêu Cầu Đặt Xe';
         msg.className = 'bk-msg is-err';
+        if (T) { msg.textContent = T.fail; return; }
         msg.innerHTML = 'Chưa gửi được. Vui lòng gọi <a href="tel:' + HOT + '">' + HOT_TXT + '</a> hoặc nhắn Zalo, chúng tôi giữ xe ngay.';
       });
   }
@@ -320,7 +364,7 @@ function initMotion() {
     fab.type = 'button';
     fab.className = 'bk-fab';
     fab.setAttribute('data-booking', 'nut_noi');
-    fab.innerHTML = '<span aria-hidden="true">📅</span> Đặt lịch xe';
+    fab.innerHTML = '<span aria-hidden="true">📅</span> ' + (LANG === 'ko' ? '예약하기' : LANG === 'zh' ? '立即预订' : 'Đặt lịch xe');
     document.body.appendChild(fab);
     var mc = document.querySelector('.mobile-cta');
     if (mc) {
@@ -328,7 +372,7 @@ function initMotion() {
       mb.type = 'button';
       mb.className = 'mobile-cta__btn mobile-cta__btn--book';
       mb.setAttribute('data-booking', 'nut_noi_mobile');
-      mb.setAttribute('aria-label', 'Đặt lịch xe');
+      mb.setAttribute('aria-label', LANG === 'ko' ? '예약하기' : LANG === 'zh' ? '立即预订' : 'Đặt lịch xe');
       mb.textContent = '📅';
       mc.insertBefore(mb, mc.firstChild);
     }

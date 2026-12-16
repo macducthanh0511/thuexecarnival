@@ -6,6 +6,16 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://www.thuexekiacarnival.vn/ko/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.thuexekiacarnival.vn/zh/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.thuexekiacarnival.vn/bang-gia.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>

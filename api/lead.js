@@ -33,13 +33,14 @@ module.exports = async function handler(req, res) {
   const d = {};
   for (const k of Object.keys(LIMIT)) d[k] = clean(body[k], LIMIT[k]);
   const digits = d.phone.replace(/\D/g, '');
-  if (!d.name || digits.length < 9 || digits.length > 12) {
+  if (!d.name || digits.length < 8 || digits.length > 15) {
     return res.status(400).json({ ok: false, error: 'invalid' });
   }
 
   const time = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   const lines = [
-    '🚐 <b>KHÁCH ĐẶT LỊCH XE CARNIVAL</b>',
+    { ko: '🇰🇷 <b>KHÁCH HÀN QUỐC ĐẶT XE CARNIVAL</b>', zh: '🇨🇳 <b>KHÁCH TRUNG QUỐC ĐẶT XE CARNIVAL</b>' }[clean(body.lang, 2)] ||
+      '🚐 <b>KHÁCH ĐẶT LỊCH XE CARNIVAL</b>',
     '',
     `👤 Tên: <b>${esc(d.name)}</b>`,
     `📞 SĐT: <b>${esc(d.phone)}</b>`,
