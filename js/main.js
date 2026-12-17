@@ -215,6 +215,12 @@ function initMotion() {
     'Có tài xế theo giờ', 'Đưa đón sân bay', 'Thuê dài hạn'];
   var LANG = (document.documentElement.lang || 'vi').slice(0, 2);
   var I18N = {
+    en: { eyebrow: 'Free reservation · We reply quickly', title: 'Book a Kia Carnival', sub: 'Leave your details and we will send you an exact quote for your dates and route.',
+      name: 'Name', namePh: 'John Smith', phone: 'Contact (phone / WhatsApp / Telegram)', phonePh: '+1 555 000 0000', service: 'Service', date: 'Pickup date', days: 'Number of days', daysPh: 'e.g. 3',
+      pickup: 'Pickup point / route', pickupPh: 'e.g. SGN airport → District 1 hotel', note: 'Notes', notePh: 'Passengers, time, flight number...', submit: 'Send booking request', sending: 'Sending...',
+      alt: 'Or call now', err: 'Please enter your name and a valid contact number.', fail: 'Could not send. Please call or message us on WhatsApp.',
+      done: 'Request received!', thanks: 'Thank you, we will contact you soon. Urgent? Call ', close: 'Close',
+      services: ['Airport pickup / drop-off (SGN)', 'With driver, 5 hours', 'With driver, full day / out of town', 'Long-term rental'] },
     ko: { eyebrow: '무료 예약 확인 · 곧바로 연락드립니다', title: '기아 카니발 예약', sub: '연락처를 남겨주시면 일정에 맞는 정확한 견적을 바로 안내해 드립니다.',
       name: '성함', namePh: '홍길동', phone: '연락처 (전화 / 카카오톡 / WhatsApp)', phonePh: '+82 10 1234 5678', service: '서비스', date: '탑승 날짜', days: '이용 일수', daysPh: '예: 3',
       pickup: '탑승 장소 / 여정', pickupPh: '예: 호치민 공항 → 1군 호텔', note: '메모', notePh: '인원, 시간, 요청사항 (항공편명 등)', submit: '예약 요청 보내기', sending: '전송 중...',
@@ -364,7 +370,7 @@ function initMotion() {
     fab.type = 'button';
     fab.className = 'bk-fab';
     fab.setAttribute('data-booking', 'nut_noi');
-    fab.innerHTML = '<span aria-hidden="true">📅</span> ' + (LANG === 'ko' ? '예약하기' : LANG === 'zh' ? '立即预订' : 'Đặt lịch xe');
+    fab.innerHTML = '<span aria-hidden="true">📅</span> ' + (LANG === 'en' ? 'Book now' : LANG === 'ko' ? '예약하기' : LANG === 'zh' ? '立即预订' : 'Đặt lịch xe');
     document.body.appendChild(fab);
     var mc = document.querySelector('.mobile-cta');
     if (mc) {
@@ -372,7 +378,7 @@ function initMotion() {
       mb.type = 'button';
       mb.className = 'mobile-cta__btn mobile-cta__btn--book';
       mb.setAttribute('data-booking', 'nut_noi_mobile');
-      mb.setAttribute('aria-label', LANG === 'ko' ? '예약하기' : LANG === 'zh' ? '立即预订' : 'Đặt lịch xe');
+      mb.setAttribute('aria-label', LANG === 'en' ? 'Book now' : LANG === 'ko' ? '예약하기' : LANG === 'zh' ? '立即预订' : 'Đặt lịch xe');
       mb.textContent = '📅';
       mc.insertBefore(mb, mc.firstChild);
     }

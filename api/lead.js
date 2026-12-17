@@ -39,7 +39,7 @@ module.exports = async function handler(req, res) {
 
   const time = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
   const lines = [
-    { ko: '🇰🇷 <b>KHÁCH HÀN QUỐC ĐẶT XE CARNIVAL</b>', zh: '🇨🇳 <b>KHÁCH TRUNG QUỐC ĐẶT XE CARNIVAL</b>' }[clean(body.lang, 2)] ||
+    { en: '🌏 <b>KHÁCH NƯỚC NGOÀI (TIẾNG ANH) ĐẶT XE CARNIVAL</b>', ko: '🇰🇷 <b>KHÁCH HÀN QUỐC ĐẶT XE CARNIVAL</b>', zh: '🇨🇳 <b>KHÁCH TRUNG QUỐC ĐẶT XE CARNIVAL</b>' }[clean(body.lang, 2)] ||
       '🚐 <b>KHÁCH ĐẶT LỊCH XE CARNIVAL</b>',
     '',
     `👤 Tên: <b>${esc(d.name)}</b>`,

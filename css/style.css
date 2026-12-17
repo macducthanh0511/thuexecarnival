@@ -661,3 +661,5 @@ html[lang="ko"] body{ word-break:keep-all; }
   .mobile-cta__btn--wa{ background:#25D366; font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; }
   .mobile-cta__btn--tg{ background:#229ED9; font-family:'Oswald',sans-serif; font-weight:700; font-size:13px; }
 }
+
+@media (max-width:640px){ .header-cta .lang-switch ~ .btn{ display:none; } .header-cta{ gap:8px; } }
