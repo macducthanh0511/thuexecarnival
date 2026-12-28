@@ -30,38 +30,38 @@ NEW["how-to-book-whatsapp"] = (S + "goc-34-01", {
         "<h2>What to send us</h2>" + ul("<b>Date and pickup time</b> in Vietnam time (UTC+7).", "<b>Pickup place:</b> airport terminal, or hotel name and address (English is fine).",
         "<b>Destination or route</b>, and whether you come back the same day.", "<b>Passengers and luggage:</b> number of people, large suitcases, golf bags, strollers.",
         "<b>Flight number</b> for airport pickups, so the driver can follow delays.", "Any special request, such as an early start or a stop on the way.") +
-        "<h2>What happens next</h2>" + ul("We reply with the car, the driver and the price for your plan.", "You confirm the details. Ask us about the deposit and payment method at this step, before you pay anything.",
+        "<h2>What happens next</h2>" + ul("We reply with the car, the driver and the price for your plan.", "You confirm the details and pay a 30% deposit to hold the car. The remaining 70% is paid after the trip.",
         "On the day, the driver messages you with the car plate and the meeting point.", "For airport pickups, waiting time is free for up to 1 hour if your flight is late.") +
         "<h2>Published rates to check against</h2>" + table(["Service", "Price (VND)"], [["Airport pickup", "1,200,000"], ["Airport drop-off", "1,000,000"], ["5 hours", "2,000,000"],
         ["Full day (10 h / 100 km)", "2,500,000"]]) + "<p>Extra time is 100,000 VND per hour and extra distance 10,000 VND per km. See all prices in " + a("en", "car-with-driver-prices", "our price guide") + ".</p>"
         "<h2>Tips</h2>" + ul("Send the hotel address as text, not only a map pin, so the driver can read it.", "Tell us about luggage early: " + a("en", "luggage-space", "how much luggage fits in a Carnival") + ".",
         "Share your live location when you land if the meeting point is busy.", "You can also message us on Telegram with the same number."),
         [("How early should I book an airport pickup?", "We recommend at least 6 to 8 hours before an international arrival and 3 to 4 hours before a domestic one."),
-         ("Do I have to pay online first?", "Payment terms are confirmed when you book. Ask us on WhatsApp before you transfer anything."),
+         ("Do I have to pay in full in advance?", "No. Only a 30% deposit is needed to confirm the booking. The remaining 70% is paid after the trip."),
          ("Can I book on Telegram instead?", "Yes. WhatsApp and Telegram use the same number, +84 906 868 764.")]),
  "ko": ("WhatsApp으로 호치민 기사 포함 차량 예약하는 방법",
         "WhatsApp으로 보낼 정보, 보낸 뒤 진행 과정, 공항 픽업과 당일 투어에서 실수를 줄이는 방법을 정리했습니다.",
         "<p>해외 손님 대부분이 WhatsApp으로 예약하시며 2분이면 충분합니다. 보내실 내용과 이후 진행 순서를 안내합니다.</p>"
         "<h2>보내실 정보</h2>" + ul("<b>날짜와 픽업 시간</b> (베트남 시간 UTC+7 기준)", "<b>픽업 장소:</b> 공항 터미널 또는 호텔 이름과 주소(영문 가능)", "<b>목적지·경로</b>와 당일 복귀 여부",
         "<b>인원과 짐:</b> 인원수, 대형 캐리어, 골프백, 유모차", "<b>항공편명</b> (공항 픽업 시 지연 확인용)", "일찍 출발, 중간 경유 등 요청 사항") +
-        "<h2>이후 진행</h2>" + ul("일정에 맞는 차량, 기사, 요금을 회신해 드립니다.", "세부 사항을 확정하세요. 결제 전에 예약금과 결제 방법을 이 단계에서 먼저 문의하세요.",
+        "<h2>이후 진행</h2>" + ul("일정에 맞는 차량, 기사, 요금을 회신해 드립니다.", "세부 사항을 확정하고 차량 확보를 위해 예약금 30%를 입금합니다. 나머지 70%는 이용 후에 결제합니다.",
         "당일 기사가 차량 번호와 만날 장소를 메시지로 알려드립니다.", "공항 픽업은 항공편이 늦어지면 1시간까지 대기 무료입니다.") +
         "<h2>참고용 공시 요금</h2>" + table(["서비스", "요금(VND)"], [["공항 픽업", "1,200,000"], ["공항 샌딩", "1,000,000"], ["5시간", "2,000,000"], ["일일(10시간/100km)", "2,500,000"]]) +
         "<p>초과 시간은 시간당 100,000 VND, 초과 거리는 km당 10,000 VND입니다. 전체 요금은 " + a("ko", "car-with-driver-prices", "요금 안내") + "를 참고하세요.</p>"
         "<h2>팁</h2>" + ul("호텔 주소는 지도 핀만이 아니라 텍스트로도 보내 주세요.", "짐은 미리 알려주세요: " + a("ko", "luggage-space", "카니발 적재 공간") + ".", "공항이 혼잡하면 도착 후 실시간 위치를 공유해 주세요.", "같은 번호로 Telegram 문의도 가능합니다."),
         [("공항 픽업은 얼마나 일찍 예약해야 하나요?", "국제선 도착은 6~8시간 전, 국내선은 3~4시간 전까지 예약을 권장합니다."),
-         ("먼저 온라인으로 결제해야 하나요?", "결제 조건은 예약 확정 시 안내합니다. 송금 전에 WhatsApp으로 먼저 문의해 주세요."),
+         ("전액을 미리 결제해야 하나요?", "아니요. 예약 확정을 위해 30% 예약금만 먼저 받고, 나머지 70%는 이용 후에 결제합니다."),
          ("Telegram으로도 예약할 수 있나요?", "네. WhatsApp과 Telegram 모두 +84 906 868 764입니다.")]),
  "zh": ("如何通过 WhatsApp 预订胡志明市带司机包车",
         "通过 WhatsApp 预订需要发送哪些信息、发送后的流程，以及如何避免接机和一日游中的常见问题。",
         "<p>大多数海外客人通过 WhatsApp 预订，大约两分钟即可完成。下面是需要发送的内容和后续流程。</p>"
         "<h2>请发送这些信息</h2>" + ul("<b>日期和上车时间</b>（越南时间 UTC+7）。", "<b>上车地点：</b>机场航站楼，或酒店名称和地址（英文即可）。", "<b>目的地或路线</b>，以及是否当天返回。",
         "<b>人数和行李：</b>人数、大行李箱、高尔夫球包、婴儿车。", "<b>航班号</b>（接机时便于司机跟踪延误）。", "其他需求，例如早出发或途中停靠。") +
-        "<h2>发送之后</h2>" + ul("我们会回复适合您行程的车辆、司机和价格。", "您确认细节。请在付款前先向我们询问订金和付款方式。", "出发当天司机会发消息告知车牌和会合地点。", "接机时航班延误，免费等候最多 1 小时。") +
+        "<h2>发送之后</h2>" + ul("我们会回复适合您行程的车辆、司机和价格。", "您确认细节并支付 30% 订金以保留车辆，其余 70% 在行程结束后支付。", "出发当天司机会发消息告知车牌和会合地点。", "接机时航班延误，免费等候最多 1 小时。") +
         "<h2>公开价格参考</h2>" + table(["服务", "价格 (VND)"], [["机场接机", "1,200,000"], ["机场送机", "1,000,000"], ["5 小时", "2,000,000"], ["全天（10小时/100公里）", "2,500,000"]]) +
         "<p>超时每小时 100,000 VND，超里程每公里 10,000 VND。完整价格见" + a("zh", "car-with-driver-prices", "价格说明") + "。</p>"
         "<h2>小提示</h2>" + ul("酒店地址请发文字，不要只发地图定位。", "行李请提前告知：" + a("zh", "luggage-space", "嘉华能放多少行李") + "。", "落地后如果会合点人多，可共享实时位置。", "也可以用同一号码在 Telegram 联系我们。"),
-        [("接机要提前多久预订？", "国际航班建议提前 6 到 8 小时，国内航班提前 3 到 4 小时。"), ("需要先在线付款吗？", "付款方式在确认预订时说明。转账前请先通过 WhatsApp 询问。"),
+        [("接机要提前多久预订？", "国际航班建议提前 6 到 8 小时，国内航班提前 3 到 4 小时。"), ("需要提前全额付款吗？", "不需要。确认预订时只需支付 30% 订金，其余 70% 行程结束后支付。"),
          ("可以用 Telegram 预订吗？", "可以。WhatsApp 和 Telegram 都是 +84 906 868 764。")]),
 })
 
