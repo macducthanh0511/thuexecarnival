@@ -17,9 +17,9 @@ START, END = "<!-- internal-links:start -->", "<!-- internal-links:end -->"
 
 # Anchor chứa từ khóa cho trang chính; mỗi bài chọn cố định 1 biến thể để anchor đa dạng
 ANCHORS = {
-    "/": ["Thuê xe 7 chỗ có tài xế TP.HCM", "Dịch vụ thuê xe 7 chỗ có tài xế", "Thuê xe Kia Carnival TP.HCM", "Cho thuê xe 7 chỗ tại TP.HCM"],
+    "/": ["Thuê xe Kia Carnival TPHCM", "Thuê xe Carnival có tài xế", "Giá thuê xe Kia Carnival", "Cho thuê xe Carnival TPHCM", "Thuê xe Carnival 7 chỗ", "Thuê xe Carnival HCM", "Cho thuê xe Kia Carnival"],
     "/dua-don-san-bay.html": ["Thuê xe đưa đón sân bay Tân Sơn Nhất", "Xe đón sân bay Tân Sơn Nhất 7 chỗ", "Đưa đón sân bay bằng xe 7 chỗ"],
-    "/thue-xe-tu-lai.html": ["Thuê xe tự lái 7 chỗ TP.HCM", "Thuê Carnival tự lái", "Thuê xe tự lái TP.HCM"],
+    "/thue-xe-tu-lai.html": ["Thuê xe Carnival tự lái", "Giá thuê xe Carnival tự lái", "Thuê xe Kia Carnival tự lái", "Thuê Carnival tự lái TPHCM"],
     "/thue-xe-theo-ngay.html": ["Thuê xe 7 chỗ theo ngày", "Thuê xe có tài xế theo ngày", "Gói thuê xe theo ngày"],
     "/thue-xe-dai-han.html": ["Thuê xe 7 chỗ theo tháng", "Thuê xe hợp đồng dài hạn", "Thuê xe tháng cho doanh nghiệp"],
     "/thue-xe-theo-gio.html": ["Thuê xe 7 chỗ theo giờ", "Thuê xe theo giờ TP.HCM", "Gói thuê xe theo giờ"],
