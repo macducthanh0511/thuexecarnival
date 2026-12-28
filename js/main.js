@@ -399,3 +399,47 @@ function initMotion() {
     window.addEventListener('scroll', check, { passive: true });
   });
 })();
+
+/* Lightbox cho thư viện ảnh đội xe */
+(function () {
+  var box, img, cap, list, idx;
+  function show(i) {
+    idx = (i + list.length) % list.length;
+    var a = list[idx], im = a.querySelector('img');
+    img.src = a.getAttribute('href');
+    img.alt = im ? im.alt : '';
+    cap.textContent = a.getAttribute('data-cap') || (im ? im.alt : '');
+  }
+  function close() {
+    if (!box) return;
+    box.classList.remove('is-open');
+    setTimeout(function () { if (box) { box.remove(); box = null; } }, 250);
+    document.removeEventListener('keydown', onKey);
+  }
+  function onKey(e) {
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') show(idx + 1);
+    else if (e.key === 'ArrowLeft') show(idx - 1);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.fleet-gallery a');
+    if (!a) return;
+    e.preventDefault();
+    list = Array.prototype.slice.call(a.parentNode.querySelectorAll('a'));
+    box = document.createElement('div');
+    box.className = 'lb';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.innerHTML = '<button type="button" class="lb__x" aria-label="Close">×</button><button type="button" class="lb__p" aria-label="Previous">‹</button><img alt=""><p></p><button type="button" class="lb__n" aria-label="Next">›</button>';
+    img = box.querySelector('img'); cap = box.querySelector('p');
+    box.addEventListener('click', function (ev) {
+      if (ev.target.classList.contains('lb__p')) show(idx - 1);
+      else if (ev.target.classList.contains('lb__n')) show(idx + 1);
+      else if (ev.target !== img) close();
+    });
+    document.body.appendChild(box);
+    show(list.indexOf(a));
+    requestAnimationFrame(function () { box.classList.add('is-open'); });
+    document.addEventListener('keydown', onKey);
+  });
+})();

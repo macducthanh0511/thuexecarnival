@@ -663,3 +663,26 @@ html[lang="ko"] body{ word-break:keep-all; }
 }
 
 @media (max-width:640px){ .header-cta .lang-switch ~ .btn{ display:none; } .header-cta{ gap:8px; } }
+
+/* ===== Thư viện ảnh đội xe + lightbox ===== */
+.fleet-gallery{ display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:250px; grid-auto-flow:dense; gap:12px; margin-top:34px; }
+.fleet-gallery a{ position:relative; display:block; overflow:hidden; background:var(--ink-3); cursor:zoom-in; border-radius:var(--radius); }
+.fleet-gallery a.tall{ grid-row:span 2; }
+.fleet-gallery a.wide{ grid-column:span 2; }
+.fleet-gallery img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .9s cubic-bezier(.2,.7,.2,1); }
+.fleet-gallery a:hover img, .fleet-gallery a:focus-visible img{ transform:scale(1.06); }
+.fleet-gallery span{ position:absolute; left:0; right:0; bottom:0; padding:30px 14px 12px; font-size:13px; line-height:1.45; color:#fff;
+  background:linear-gradient(to top, rgba(14,17,22,.82), rgba(14,17,22,0)); opacity:0; transform:translateY(6px); transition:opacity .35s, transform .35s; }
+.fleet-gallery a:hover span, .fleet-gallery a:focus-visible span{ opacity:1; transform:none; }
+.fleet-note{ margin-top:18px; font-size:14px; color:var(--text-muted); max-width:78ch; }
+.section--dark .fleet-note{ color:#C7C1B4; }
+@media (max-width:980px){ .fleet-gallery{ grid-template-columns:repeat(2,1fr); grid-auto-rows:210px; } .fleet-gallery span{ opacity:1; transform:none; font-size:12px; padding:22px 10px 8px; } }
+@media (max-width:480px){ .fleet-gallery{ grid-auto-rows:170px; gap:8px; } }
+.lb{ position:fixed; inset:0; z-index:9999; background:rgba(8,10,14,.94); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; opacity:0; transition:opacity .25s; }
+.lb.is-open{ opacity:1; }
+.lb img{ max-width:min(94vw,1200px); max-height:78vh; object-fit:contain; box-shadow:0 30px 80px rgba(0,0,0,.6); }
+.lb p{ color:#E6E0D2; margin:16px 0 0; font-size:15px; text-align:center; max-width:70ch; }
+.lb button{ position:absolute; background:rgba(255,255,255,.1); color:#fff; border:0; width:48px; height:48px; border-radius:50%; font-size:26px; line-height:1; cursor:pointer; }
+.lb button:hover{ background:var(--ember); }
+.lb__x{ top:16px; right:16px; } .lb__p{ left:14px; top:50%; } .lb__n{ right:14px; top:50%; }
+@media (max-width:640px){ .lb__p,.lb__n{ top:auto; bottom:18px; } .lb__p{ left:calc(50% - 56px); } .lb__n{ right:calc(50% - 56px); } .lb img{ max-height:70vh; } }

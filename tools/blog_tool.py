@@ -56,6 +56,22 @@ EXT = ["ngoai-that-goc-34-01", "ngoai-that-goc-34-03", "ngoai-that-goc-34-04", "
 INT = ["noi-that-ghe-hang2-01", "noi-that-ghe-hang2-02", "noi-that-ghe-hang2-03", "noi-that-ghe-truoc-01",
        "noi-that-khoang-cabin-01", "noi-that-khoang-cabin-02", "noi-that-taplo-01"]
 
+# Ảnh xe trắng bổ sung (12/2026)
+LANDSCAPE |= {"ngoai-that-trang-cua-truot-mo-01", "ngoai-that-trang-nghieng-01", "noi-that-trang-taplo-ghe-truoc-01",
+               "noi-that-trang-ghe-hang2-01", "noi-that-trang-cabin-02", "noi-that-trang-ghe-hang2-03"}
+CAP.update({
+    "ngoai-that-trang-goc-34-01": "Kia Carnival màu trắng đỗ dưới giàn hoa, nhìn góc 3/4 phía trước",
+    "ngoai-that-trang-truoc-01": "Đầu xe Kia Carnival màu trắng với lưới tản nhiệt lớn và đèn LED",
+    "ngoai-that-trang-truoc-02": "Kia Carnival màu trắng nhìn chính diện trong bãi đỗ có mái che",
+    "ngoai-that-trang-nghieng-01": "Kia Carnival màu trắng nhìn ngang, mở cửa trước và cửa trượt",
+    "ngoai-that-trang-cua-truot-mo-01": "Cửa trượt Kia Carnival mở rộng, thấy rõ hai hàng ghế bên trong",
+    "noi-that-trang-ghe-hang2-01": "Hai ghế captain hàng 2 Kia Carnival bọc da cam nhìn qua cửa trượt",
+    "noi-that-trang-ghe-hang2-02": "Ghế captain hàng 2 ngả lưng, có bệ đỡ chân và nút chỉnh điện",
+    "noi-that-trang-cabin-02": "Toàn cảnh khoang cabin Kia Carnival: ghế hàng 2 da cam, bệ giữa và màn hình táp-lô",
+})
+EXT += ["ngoai-that-trang-goc-34-01", "ngoai-that-trang-truoc-01", "ngoai-that-trang-nghieng-01", "ngoai-that-trang-cua-truot-mo-01"]
+INT += ["noi-that-trang-ghe-hang2-01", "noi-that-trang-ghe-hang2-02", "noi-that-trang-cabin-02"]
+
 
 def gallery_pic(i, sizes, loading="lazy"):
     w, h = (1276, 956) if i in LANDSCAPE else (956, 1276)
