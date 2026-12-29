@@ -57,9 +57,10 @@ INT = ["noi-that-ghe-hang2-01", "noi-that-ghe-hang2-02", "noi-that-ghe-hang2-03"
        "noi-that-khoang-cabin-01", "noi-that-khoang-cabin-02", "noi-that-taplo-01"]
 
 # Ảnh xe trắng bổ sung (12/2026)
-LANDSCAPE |= {"ngoai-that-trang-cua-truot-mo-01", "ngoai-that-trang-nghieng-01", "noi-that-trang-taplo-ghe-truoc-01",
+LANDSCAPE |= {"ngoai-that-trang-doan-xe-cuoi-01", "ngoai-that-trang-cua-truot-mo-01", "ngoai-that-trang-nghieng-01", "noi-that-trang-taplo-ghe-truoc-01",
                "noi-that-trang-ghe-hang2-01", "noi-that-trang-cabin-02", "noi-that-trang-ghe-hang2-03"}
 CAP.update({
+    "ngoai-that-trang-doan-xe-cuoi-01": "Đoàn xe cưới gồm nhiều Kia Carnival màu trắng đỗ nối đuôi sau xe hoa",
     "ngoai-that-trang-goc-34-01": "Kia Carnival màu trắng đỗ dưới giàn hoa, nhìn góc 3/4 phía trước",
     "ngoai-that-trang-truoc-01": "Đầu xe Kia Carnival màu trắng với lưới tản nhiệt lớn và đèn LED",
     "ngoai-that-trang-truoc-02": "Kia Carnival màu trắng nhìn chính diện trong bãi đỗ có mái che",
