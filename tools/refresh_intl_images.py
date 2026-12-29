@@ -11,7 +11,7 @@ HERO = {
  "my-tho-mekong": S+"truoc-02", "mui-ne": S+"cua-truot-mo-01", "can-tho": S+"sau-01", "tay-ninh": S+"goc-34-01", "nha-trang": N+"cabin-02",
  "car-with-driver-prices": S+"goc-34-01",
  "how-to-book-whatsapp": S+"goc-34-01", "family-trip-kids-seniors": N+"ghe-hang2-01", "day-trips-from-saigon": S+"nghieng-01",
- "private-car-vs-grab-saigon": S+"truoc-02", "tet-2027-booking": S+"truoc-01",
+ "private-car-vs-grab-saigon": S+"truoc-02", "tet-2027-booking": S+"truoc-01", "golf-transfer-saigon": S+"cop-sau-mo-01",
 }
 DIM = {"goc-34-01": (960,1280), "truoc-01": (960,1280), "showroom-01": (960,1280), "sau-01": (960,1280), "truoc-02": (961,1280), "cop-sau-mo-01": (961,1280),
        "cua-truot-mo-01": (1280,961), "nghieng-01": (1280,961), "taplo-ghe-truoc-01": (1280,960), "ghe-hang2-01": (1280,960), "cabin-01": (960,1280),
